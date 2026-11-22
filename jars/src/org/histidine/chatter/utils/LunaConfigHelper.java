@@ -28,6 +28,7 @@ public class LunaConfigHelper implements LunaSettingsListener {
 		addSetting("selfChatter", "boolean", ChatterConfig.selfChatter);
 		addSetting("enemyChatter", "boolean", ChatterConfig.enemyChatter);
 		addSetting("minMissileOPFractionForChatter", "float", ChatterConfig.minMissileOPFractionForChatter, 0, 1);
+		addSetting("minDPFractionForChatter", "float", ChatterConfig.minDPFractionForChatter, 0, 0.25);
 		
 		addHeader("ui");
 		addSetting("chatterBox", "boolean", ChatterConfig.chatterBox);
@@ -64,6 +65,7 @@ public class LunaConfigHelper implements LunaSettingsListener {
 		ChatterConfig.selfChatter = (boolean)loadSetting("selfChatter", "boolean");
 		ChatterConfig.enemyChatter = (boolean)loadSetting("enemyChatter", "boolean");
 		ChatterConfig.minMissileOPFractionForChatter = (float)loadSetting("minMissileOPFractionForChatter", "float");
+        ChatterConfig.minDPFractionForChatter = (float)loadSetting("minDPFractionForChatter", "float");
 		
 		ChatterConfig.chatterBox = (boolean)loadSetting("chatterBox", "boolean");
 		ChatterConfig.chatterBoxOfficerMode = (boolean)loadSetting("chatterBoxOfficerMode", "boolean");

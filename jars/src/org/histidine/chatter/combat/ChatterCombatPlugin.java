@@ -89,6 +89,8 @@ public class ChatterCombatPlugin implements EveryFrameCombatPlugin {
 	protected boolean bossFight = false;
 	protected int victoryIncrement = 0;
 	protected float messageBoxLimiter = 0;
+	protected float currentDP = 0;
+	protected float currentDPEnemy = 0;
 	
 	protected boolean wantDebugChat = false;
 	protected FleetMemberAPI debugTarget;
@@ -327,6 +329,14 @@ public class ChatterCombatPlugin implements EveryFrameCombatPlugin {
 			ignore.put(member, wantIgnore(member));
 		return ignore.get(member);
 	}
+
+	protected boolean isCurrentlyIgnored(FleetMemberAPI member) {
+		if (isIgnored(member)) return true;
+		if (ChatterConfig.minDPFractionForChatter <= 0) return false;
+		float dp = member.getDeploymentPointsCost();
+		float current = getSideForMember(member) == FleetSide.PLAYER ? currentDP : currentDPEnemy;
+		return dp < current * ChatterConfig.minDPFractionForChatter;
+	}
 	
 	/**
 	 * Makes a ShipStateData to track the condition of the {@code member} for chatter
@@ -553,7 +563,7 @@ public class ChatterCombatPlugin implements EveryFrameCombatPlugin {
 	{
 		boolean shouldLog = false;	//category.isHullMessage();
 
-		if (isIgnored(member)) return false;
+		if (isCurrentlyIgnored(member)) return false;
 		
 		ShipStateData stateData = getShipStateData(member);
 		if (stateData == null) return false;
@@ -1024,7 +1034,7 @@ public class ChatterCombatPlugin implements EveryFrameCombatPlugin {
 		for (FleetMemberAPI member : members)
 		{
 			//if (member.isFighterWing()) continue;
-			if (isIgnored(member)) continue;
+			if (isCurrentlyIgnored(member)) continue;
 			ShipAPI ship = getShipForMember(member);
 			if (ship == null) continue;
 			
@@ -1072,7 +1082,7 @@ public class ChatterCombatPlugin implements EveryFrameCombatPlugin {
 			if (qcm.timer <= 0) {
 				//log.info("Preparing to print queued message: " + qcm.message.string);
 				FleetMemberAPI member = qcm.message.member;
-				if (!isIgnored(member) && !getShipStateData(member).dead || qcm.message.printEvenIfDead) {
+				if (!isCurrentlyIgnored(member) && !getShipStateData(member).dead || qcm.message.printEvenIfDead) {
 					printMessage(qcm.message, false);
 				}
 				toRemove.add(qcm);
@@ -1162,7 +1172,7 @@ public class ChatterCombatPlugin implements EveryFrameCombatPlugin {
 
 		boolean isFighter = member.isFighterWing();
 		//if (member.isFighterWing()) continue;
-		if (isIgnored(member)) return false;
+		if (isCurrentlyIgnored(member)) return false;
 
 		ShipStateData stateData = getShipStateData(member);
 		if (stateData == null) return false;
@@ -1270,6 +1280,18 @@ public class ChatterCombatPlugin implements EveryFrameCombatPlugin {
 		return printedForMember;
 	}
 
+	protected void updateDeployedDP() {
+		currentDP = 0;
+		for (FleetMemberAPI member : engine.getFleetManager(FleetSide.PLAYER).getDeployedCopy()) {
+			if (member.isAlly()) continue;
+			currentDP += member.getDeploymentPointsCost();
+		}
+		currentDPEnemy = 0;
+		for (FleetMemberAPI member : engine.getFleetManager(FleetSide.ENEMY).getDeployedCopy()) {
+			currentDPEnemy += member.getDeploymentPointsCost();
+		}
+	}
+
 	protected void doPeriodicChatter() {
 		List<FleetMemberAPI> deployed = getDeployed(ChatterConfig.enemyChatter);
 		List<FleetMemberAPI> deployedFriendly = getDeployed(false);
@@ -1337,7 +1359,7 @@ public class ChatterCombatPlugin implements EveryFrameCombatPlugin {
 
 		for (FleetMemberAPI member : dead)
 		{
-			if (isIgnored(member)) continue;
+			if (isCurrentlyIgnored(member)) continue;
 			ShipStateData stateData = getShipStateData(member);
 			if (stateData == null) continue;
 
@@ -1427,7 +1449,8 @@ public class ChatterCombatPlugin implements EveryFrameCombatPlugin {
 		if (priorityThreshold < 0) priorityThreshold = 0;
 		interval.advance(amount);
 		if (!interval.intervalElapsed()) return;
-		
+
+		updateDeployedDP();
 		doPeriodicChatter();
 	}
 

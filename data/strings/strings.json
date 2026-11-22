@@ -37,6 +37,8 @@
 		"tooltip_enemyChatter":"Chatter by enemy ships.",
 		"name_minMissileOPFractionForChatter":"Minimum missile OP fraction",
 		"tooltip_minMissileOPFractionForChatter":"At least this proportion of the ship's weapon OPs should be in missiles in order to print \"out of missiles\" messages.",
+		"name_minDPFractionForChatter":"Minimum DP fraction for chatter",
+		"tooltip_minDPFractionForChatter":"Ships must account for at least this fraction of the player's currently deployed force by DP to be heard.",
 		
 		"name_chatterBox":"Chatter box",
 		"tooltip_chatterBox":"Adds (some) floating text to a message box on right side of screen (in addition to displaying it over the speaking ship).",

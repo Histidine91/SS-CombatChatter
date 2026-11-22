@@ -23,6 +23,7 @@ public class ChatterConfig {
 	public static boolean chatterBoxOfficerMode = false;
 	public static boolean factionSpecificCharacters = true;
 	public static float minMissileOPFractionForChatter = 0.2f;
+	public static float minDPFractionForChatter = 0;
 	public static boolean personalityChanceScaling = true;
 	public static float genderChanceScaling = 1.5f;
 	public static boolean restrictAICharacters = true;
@@ -46,6 +47,7 @@ public class ChatterConfig {
 			
 			factionSpecificCharacters = settings.optBoolean("factionSpecificCharacters", factionSpecificCharacters);
 			minMissileOPFractionForChatter = (float)settings.optDouble("minMissileOPFractionForChatter", minMissileOPFractionForChatter);
+			minDPFractionForChatter = (float)settings.optDouble("minDPFractionForChatter", minDPFractionForChatter);
 			personalityChanceScaling = settings.optBoolean("personalityChanceScaling", personalityChanceScaling);
 			genderChanceScaling = (float)settings.optDouble("genderChanceScaling", genderChanceScaling);
 			restrictAICharacters = settings.optBoolean("restrictAICharacters", restrictAICharacters);

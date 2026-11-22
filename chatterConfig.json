@@ -15,6 +15,8 @@
 	
 	# at least this proportion of the ship's weapon OPs should be in missiles, else it won't print "out of missiles" messages
 	"minMissileOPFractionForChatter": 0.2,
+	# ships must account for at least this fraction of the player's currently deployed force by DP to be heard
+	"minDPFractionForChatter": 0,
 	
 	"noEnemyChatterFactions":["derelict", "remnant", "mess", "mess_remnant", "domres", "blade_breakers", "omega", "sotf_taken", "rat_abyssals", "rat_abyssals_deep", "enigma", "threat", "dweller"],	# also applies when these factions join you as allies
 	
