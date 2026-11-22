@@ -338,6 +338,13 @@ public class ChatterCombatPlugin implements EveryFrameCombatPlugin {
 		
 		ShipStateData data = new ShipStateData();
 		ShipAPI ship = getShipForMember(member);
+
+		data.characterId = pickCharacterForFleetMember(member);
+		if ("none".equals(data.characterId)) {
+			ignore.put(member, true);
+			//return null;	// make the data anyway so we don't have to worry about it being null
+		}
+
 		if (ship != null) {
 			//log.info("Creating data for ship " + member.getShipName() + ", side " + ship.getOwner());
 			data.ship = ship;
@@ -358,8 +365,6 @@ public class ChatterCombatPlugin implements EveryFrameCombatPlugin {
 			data.officer = ship.getCaptain();
 			//log.info(String.format("Adding ship %s, isEnemy %s", member.getShipName(), ship.getOwner()));
 		}
-		data.characterId = pickCharacterForFleetMember(member);
-		
 		
 		states.put(member, data);
 		return data;
@@ -407,6 +412,8 @@ public class ChatterCombatPlugin implements EveryFrameCombatPlugin {
 		if (isIgnored(member)) return false;
 		
 		ShipStateData stateData = getShipStateData(member);
+		if (stateData == null) return false;
+
 		String character = stateData.characterId;
 		if (ChatterDataManager.getCharacterData(character) == null)
 			character = "default";
@@ -453,8 +460,11 @@ public class ChatterCombatPlugin implements EveryFrameCombatPlugin {
 	
 	public ShipStateData getShipStateData(FleetMemberAPI member)
 	{
-		if (!states.containsKey(member))
-			makeShipStateEntry(member);
+		if (!states.containsKey(member)) {
+			ShipStateData state = makeShipStateEntry(member);
+			return state;
+		}
+
 		return states.get(member);
 	}
 	
@@ -462,8 +472,9 @@ public class ChatterCombatPlugin implements EveryFrameCombatPlugin {
 		if (member.isAlly()) return Misc.getHighlightColor();
 		ShipAPI ship = getShipForMember(member);
 		if (ship != null && ship.isAlly()) return Misc.getHighlightColor();
-		
-		if (getShipStateData(member).isEnemy) return Global.getSettings().getColor("textEnemyColor");
+
+		ShipStateData data = getShipStateData(member);
+		if (data != null && data.isEnemy) return Global.getSettings().getColor("textEnemyColor");
 		return Global.getSettings().getColor("textFriendColor");
 	}
 	
@@ -544,6 +555,7 @@ public class ChatterCombatPlugin implements EveryFrameCombatPlugin {
 		if (isIgnored(member)) return false;
 		
 		ShipStateData stateData = getShipStateData(member);
+		if (stateData == null) return false;
 		
 		boolean enemy = stateData.isEnemy;
 		boolean floater = enemy || isFloatingMessage(category);
@@ -662,6 +674,7 @@ public class ChatterCombatPlugin implements EveryFrameCombatPlugin {
 		if (floater)
 		{
 			ShipStateData stateData = getShipStateData(member);
+			if (stateData == null) return false;
 			ShipAPI ship = stateData.ship;
 			if (ship == null) {
 				return false;
@@ -1025,6 +1038,7 @@ public class ChatterCombatPlugin implements EveryFrameCombatPlugin {
 			}
 
 			ShipStateData stateData = getShipStateData(member);
+			if (stateData == null) continue;
 			if (stateData.isEnemy) {
 				weight *= 0.5f;
 			}
@@ -1057,7 +1071,7 @@ public class ChatterCombatPlugin implements EveryFrameCombatPlugin {
 			if (qcm.timer <= 0) {
 				//log.info("Preparing to print queued message: " + qcm.message.string);
 				FleetMemberAPI member = qcm.message.member;
-				if (!getShipStateData(member).dead || qcm.message.printEvenIfDead) {
+				if (!isIgnored(member) && !getShipStateData(member).dead || qcm.message.printEvenIfDead) {
 					printMessage(qcm.message, false);
 				}
 				toRemove.add(qcm);
@@ -1112,6 +1126,7 @@ public class ChatterCombatPlugin implements EveryFrameCombatPlugin {
 		if (member.isFighterWing()) return false;
 
 		ShipStateData stateData = getShipStateData(member);
+		if (stateData == null) return false;
 		if (stateData.dead) return false;
 
 		ShipAPI ship = getShipForMember(member);
@@ -1149,6 +1164,7 @@ public class ChatterCombatPlugin implements EveryFrameCombatPlugin {
 		if (isIgnored(member)) return false;
 
 		ShipStateData stateData = getShipStateData(member);
+		if (stateData == null) return false;
 		if (stateData.dead) return false;
 		if (stateData.isPlayer && !ChatterConfig.selfChatter) return false;
 
@@ -1322,6 +1338,7 @@ public class ChatterCombatPlugin implements EveryFrameCombatPlugin {
 		{
 			if (isIgnored(member)) continue;
 			ShipStateData stateData = getShipStateData(member);
+			if (stateData == null) continue;
 
 			if (!stateData.dead) {
 				//log.info(member.getShipName() + " is dead!");

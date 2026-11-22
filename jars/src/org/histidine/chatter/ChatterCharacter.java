@@ -25,7 +25,9 @@ public class ChatterCharacter implements Comparable<ChatterCharacter> {
 
 	@Override
 	public int compareTo(@NotNull ChatterCharacter o) {
-		// default characters first
+		// default characters first, with none at top
+		if (id.equals("none") && !o.id.equals("none")) return -1;
+		if (o.id.equals("none") && !id.equals("none")) return 1;
 		if (isDefault && !o.isDefault) return -1;
 		if (!isDefault && o.isDefault) return 1;
 

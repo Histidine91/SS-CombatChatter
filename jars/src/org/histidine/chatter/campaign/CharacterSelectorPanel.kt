@@ -79,7 +79,7 @@ class CharacterSelectorPanel(var person: PersonAPI) {
         for (character in characters) {
 
             if (character.chance <= 0f && character.categoryTags.none { it == "comradery" }) {
-                continue
+                if (character.id != "none") continue
             }
 
             var ratio = FuzzySearch.extractOne(searchText, listOf(character.name, character.id))
