@@ -91,6 +91,7 @@ public class ChatterCombatPlugin implements EveryFrameCombatPlugin {
 	protected float messageBoxLimiter = 0;
 	
 	protected boolean wantDebugChat = false;
+	protected FleetMemberAPI debugTarget;
 
 	protected Map<FleetSide, FleetMemberAPI> flagships = new HashMap<>();
 	protected Map<FleetSide, PersonAPI> commanders = new HashMap<>();
@@ -1355,6 +1356,43 @@ public class ChatterCombatPlugin implements EveryFrameCombatPlugin {
 		{
 			printedAny |= memberChatOnUpdate(member, printedAny);
 		}
+	}
+
+	public void testMessage(MessageType category) {
+		if (debugTarget == null) debugTarget = getDeployed(false).get(0);
+
+		FleetMemberAPI member = debugTarget;
+
+		ShipStateData stateData = getShipStateData(debugTarget);
+		List<ChatterLine> lines = ChatterDataManager.getCharacterData(stateData.characterId).lines.get(category);
+		if (lines == null) return;
+		ChatterLine line = GeneralUtils.getRandomListElement(lines);
+		if (line == null) return;
+
+		Color textColor;
+		switch (category) {
+			case HULL_50:
+				textColor = Color.YELLOW;
+				break;
+			case HULL_30:
+				textColor = Misc.getNegativeHighlightColor();
+				break;
+			case OVERLOAD:
+				textColor = Color.CYAN;
+				break;
+			case OUT_OF_MISSILES:
+				textColor = Color.pink;
+				break;
+			default:
+				textColor = Misc.getTextColor();
+				break;
+		}
+
+		ChatterMessage message = new ChatterMessage(member, line, category);
+		message.color = textColor;
+		message.floater = false;
+		log.info(line.text);
+		//printMessage(message, false);
 	}
 	
 	@Override
