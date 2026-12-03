@@ -1,0 +1,73 @@
+{
+	"name":"Girish Toprak",
+	"personalities":["aggressive", "reckless"],
+	"gender":["m","n"],
+	"chance":1,
+	"talkativeness":1,
+	"categoryTags":["othermedia", "game", "acecombat"],
+	
+	"lines":{
+		"start":[
+			{"text":"I will clip those wings of yours."},
+			{"text":"Like a lamb overdue for the slaughter."},
+			{"text":"We are the wind that wanders the stars."},
+		],
+		"start_boss":[
+			{"text":"You know our orders. This is our long-awaited special assignment."},
+			{"text":"It is my sworn duty to bring you crashing down to Earth."},
+			{"text":"I wish to hunt this predator myself."},
+		],		
+		"retreat":[
+			{"text":"A matter of interpretation, I'd say."},
+			{"text":"Then I must bid our friends farewell."},
+		],
+		"out_of_missiles":[
+			
+		],
+		"engaged":[
+			{"text":"You mean that old trick? Shall I make them sing?"},
+			{"text":"This won't take long."},
+			{"text":"The Promised Land awaits you."},
+		],
+		"need_help":[
+			{"text":"I must give you credit. Such beautiful flying."},
+			{"text":"His talent is evident."},
+		],
+		"pursuing":[
+			{"text":"We'll force their hand—they've only got one option left now."},
+			{"text":"I couldn't care less about the others. It's you I'm after."},
+			{"text":"The moonlight guides us along our path."},
+		],
+		"running":[
+			#{"text":"A mere decoy, yes. But a noble sacrifice."},
+		],
+		"hull_90":[
+			{"text":"So this is what you can do when you bare your fangs."},
+			{"text":"Splendid. I do love when the prey bites back."},
+			{"text":"How can you fly without spilling the blood of your prey?"},
+		],
+		"hull_50":[
+			{"text":"Wolves truly make do more interesting quarry than rabbits."},
+			{"text":"The job's not done. We have a score to settle."},
+		],
+		"hull_30":[
+			{"text":"They paid a high price, all in service of the mission."},
+			{"text":"You've got a taste for blood now. Come. Show me how bold the beast has become."},
+		],
+		"overload":[
+			{"text":"Do you intend to shoot me down?"},
+			{"text":"Are they hunting me?"},
+		],
+		"death":[
+			{"text":"I have given everything I have."},
+			{"text":"My soul will be delivered unto the promised land."},
+		],
+		"victory":[
+			{"text":"We do not waste one strand of hair of our livestock. That is the way of the nomads."},
+			{"text":"I'd say we've met our quota."},
+		],
+		"victory_boss":[
+			{"text":"The enemy must be completely stunned. Haha, but then again, so are we."},
+		],
+	}
+}

@@ -70,6 +70,7 @@ acecombat_torres,1,-1,-1,-1,1,1,1,1,1,-1,1,-1
 acecombat_count,1,0,1,1,0,0,0,0,-1,0,0,-1
 acecombat_pixy,1,0,1,1,0,0,-1,0,-1,0,-1,-1
 acecombat_archange,1,-1,0,0,0,0,0,0,1,1,0,-1
+acecombat_toprak,1,-1,0,0,0,1,0,0,0,0,0,0
 acecombat_sacs,1,-1,0,1,0,0,0,0,1,0,0,-1
 starfox_andross,1,1,0,0,-1,-1,1,1,1,-1,1,-1
 starfox_area6,1,1,0,0,-1,-1,1,1,1,-1,1,-1
