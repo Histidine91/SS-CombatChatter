@@ -1,3 +1,10 @@
+Version 1.15.3
+
+* Add character: acecombat_toprak
+* Add 'min DP fraction for chatter' setting (mutes ships below a certain fraction of currently deployed DP)
+* Can mute an officer by setting its character to 'none'
+* Add handling for Sindrian Reformers
+
 Version 1.15.2
 
 * Character picker in refit additional options has some sorting; shows character IDs; can be used on non-officered ships
@@ -20,6 +27,7 @@ Version 1.15.1
 
 
 Version 1.15.0
+
 * Update for Starsector 0.98
 * Add a system for intro splashes when fighting a faction for the first time
 * Fix overload and out-of-missile messages being filtered out

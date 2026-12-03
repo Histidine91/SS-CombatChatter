@@ -172,7 +172,7 @@ public class ChatterDataManager {
 				} catch (IOException | JSONException ex) {	// can't read character file
 					throw new RuntimeException("Error loading chatter character " + characterId, ex);
 				} catch (RuntimeException rex) {	// character file missing?
-					throw new RuntimeException("Error loading chatter character" + characterId + ", file missing?", rex);
+					throw new RuntimeException("Error loading chatter character " + characterId + ", file missing?", rex);
 				}
 			}
 
